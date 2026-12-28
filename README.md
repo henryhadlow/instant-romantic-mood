@@ -20,5 +20,5 @@ Push to `master`, and GitHub Pages publishes it.
 
 ## Changing the sounds
 
-- Jazz tracks play in order, from the `tracks` list in `mood.js`.
+- Jazz tracks play in order, from the `tracks` list in `mood.js`. The current two are for non-commercial use only, and “I’ll Never Get Over You” can’t be edited. If you change them, check the `loudness` setting too.
 - `fire.m4a` and `rain.m4a` loop. Each has half a second of the loop repeated at both ends, so if you replace one, do the same and update its length in `loops`.

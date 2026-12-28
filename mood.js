@@ -1,4 +1,7 @@
-const tracks = ["cool-vibes", "night-on-the-docks", "smooth-lovin"];
+const tracks = ["quiet.mp3", "ill-never-get-over-you.mp3"];
+
+// The jazz is recorded much louder than the fire and rain
+const loudness = { jazz: 0.6, fire: 1, rain: 1 };
 
 // The loop files repeat for half a second beyond each end, so looping inside
 // that margin hides any silence the browser's decoder adds.
@@ -8,8 +11,8 @@ const loopMargin = 0.25;
 const $ = (id) => document.getElementById(id);
 const button = $("light");
 const levels = { jazz: $("jazz"), fire: $("fire"), rain: $("rain") };
-const volume = (name) => (levels[name].value / 100) ** 2;
-const file = (name) => `audio/${name}.m4a`;
+const volume = (name) => (levels[name].value / 100) ** 2 * loudness[name];
+const file = (name) => `audio/${name}`;
 
 let audio; // set up on the first click, as browsers block sound before then
 let lit = false;
@@ -40,7 +43,7 @@ function setUp() {
   context.createMediaElementSource(jazz).connect(gains.jazz);
 
   const ready = Object.entries(loops).map(async ([name, length]) => {
-    const response = await fetch(file(name));
+    const response = await fetch(file(`${name}.m4a`));
     if (!response.ok) throw new Error(`${name}: ${response.status}`);
     const source = context.createBufferSource();
     source.buffer = await context.decodeAudioData(await response.arrayBuffer());
