@@ -4,7 +4,7 @@
 const photo = { width: 1344, height: 896 };
 const hearth = [[560, 473], [802, 473], [792, 640], [560, 643]];
 const panes = [[157, 230, 105, 260], [275, 231, 101, 260]];
-const logs = { x: 668, y: 622, width: 185 };
+const logs = { x: 668, y: 594, width: 185 };
 const scale = logs.width / 520; // the fire was first drawn 520 wide
 
 const random = (min, max) => min + Math.random() * (max - min);

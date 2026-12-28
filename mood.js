@@ -16,8 +16,10 @@ const level = (name) => levels[name].value / 100;
 const volume = (name) => level(name) ** 2 * loudness[name];
 const file = (name) => `audio/${name}`;
 
+let lit = false;
+
 drawScene($("fireplace"), $("firelight"), () => ({
-  fire: Math.sqrt(level("fire")), // so it still burns nicely when turned down low
+  fire: lit ? Math.sqrt(level("fire")) : 0, // so it still burns nicely when turned down low
   rain: level("rain"),
 }));
 
@@ -63,40 +65,40 @@ function problem(error) {
   $("status").textContent = "Some of the sound wouldn’t play. Try reloading the page.";
 }
 
-// Browsers can block sound until you touch the page. So try straight away, and
-// if that's blocked, start at the first tap, click or key press anywhere.
-const gestures = ["pointerdown", "pointerup", "click", "keydown"];
-let hint;
-
-function waitForTouch() {
-  clearTimeout(hint);
-  hint = setTimeout(() => {
-    $("status").textContent = matchMedia("(pointer: coarse)").matches ? "Tap anywhere for sound" : "Click anywhere for sound";
-  }, 800);
-  for (const gesture of gestures) addEventListener(gesture, start);
+// Browsers can block sound until you click or tap something. So try to start
+// straight away, and only offer the button if that's blocked.
+function setLit(value) {
+  lit = value;
+  document.body.classList.toggle("lit", lit);
+  document.body.classList.toggle("unlit", !lit);
+  master.gain.setTargetAtTime(lit ? 1 : 0, context.currentTime, lit ? 0.75 : 0.05);
 }
 
-function start() {
-  context.resume();
-  jazz.play().catch((error) => {
-    if (error.name !== "NotAllowedError" && error.name !== "AbortError") problem(error);
-  });
+async function start() {
+  const allowed = Promise.race([
+    context.resume().then(() => true),
+    new Promise((resolve) => setTimeout(resolve, 1000, false)),
+  ]);
+  try {
+    await jazz.play();
+    if (await allowed) setLit(true);
+    else jazz.pause();
+  } catch (error) {
+    if (error.name === "NotAllowedError") setLit(false);
+    else if (error.name !== "AbortError") problem(error);
+  }
 }
 
-jazz.addEventListener("playing", () => {
-  clearTimeout(hint);
-  $("status").textContent = "";
-  for (const gesture of gestures) removeEventListener(gesture, start);
-  context.resume();
-  master.gain.setTargetAtTime(1, context.currentTime, 0.75);
-});
-
-// A keyboard's or headphones' pause button stops the jazz, so stop the rest too
+// A keyboard's or headphones' play and pause buttons control the jazz, so make
+// everything else follow
 jazz.addEventListener("pause", () => {
   if (jazz.ended) return;
+  setLit(false);
   context.suspend();
-  waitForTouch();
+});
+jazz.addEventListener("play", () => {
+  if (!lit) start();
 });
 
-waitForTouch();
+$("light").addEventListener("click", start);
 start();
