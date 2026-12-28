@@ -18,8 +18,6 @@
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-  <canvas id="scene" aria-hidden="true"></canvas>
-
   <main>
     <h1>Instant Romantic Mood</h1>
 
@@ -27,11 +25,20 @@
     <p id="status" role="status"></p>
 
     <div class="levels">
-      <label>Jazz <input type="range" id="jazz" min="0" max="100" value="70"></label>
-      <label>Fire <input type="range" id="fire" min="0" max="100" value="60"></label>
-      <label>Rain <input type="range" id="rain" min="0" max="100" value="40"></label>
+      <label>Jazz <input type="range" id="jazz" min="0" max="100" value="75"></label>
+      <label>Fire <input type="range" id="fire" min="0" max="100" value="40"></label>
+      <label>Rain <input type="range" id="rain" min="0" max="100" value="55"></label>
     </div>
   </main>
+
+  <div class="cabin" aria-hidden="true">
+    <img class="dark" src="img/cabin.svg" alt="">
+    <div class="firelit">
+      <img src="img/cabin.svg" alt="">
+      <img class="glow" src="img/firelight.svg" alt="">
+      <img class="flames" src="img/flames.svg" alt="">
+    </div>
+  </div>
 
   <footer>
     <p>Brought to you by <a href="https://manofscience.co.uk">Henry</a></p>

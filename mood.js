@@ -1,5 +1,3 @@
-import { drawScene } from "./scene.js";
-
 const tracks = ["cool-vibes", "night-on-the-docks", "smooth-lovin"];
 
 // The loop files repeat for half a second beyond each end, so looping inside
@@ -91,7 +89,7 @@ button.addEventListener("click", () => {
   }
 });
 
-drawScene($("scene"), () => ({
-  fire: lit ? levels.fire.value / 100 : 0,
-  rain: lit ? levels.rain.value / 100 : 0,
-}));
+// The fire slider also sets how brightly the fire lights the cabin
+const showFire = () => document.body.style.setProperty("--fire", levels.fire.value / 100);
+levels.fire.addEventListener("input", showFire);
+showFire();

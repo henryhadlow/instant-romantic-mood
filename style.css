@@ -21,20 +21,80 @@ body {
   padding: 20px;
 }
 
-#scene {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
+/* A still picture of the cabin, fading to black at the edges. The second copy,
+   lit by the fire, fades in on top and flickers. */
+.cabin {
+  position: relative;
+  flex: 1 0 300px;
+  width: 100vw;
+  margin: 10px 0 0 calc(50% - 50vw);
+  overflow: hidden;
+  pointer-events: none;
 }
 
-main {
-  flex: 1;
+.cabin img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 14 / 9;
+  transform: translateX(-50%);
+  -webkit-mask-image: radial-gradient(50% 50% at 50% 54%, #000 25%, rgb(0 0 0 / 65%) 60%, transparent 100%);
+  mask-image: radial-gradient(50% 50% at 50% 54%, #000 25%, rgb(0 0 0 / 65%) 60%, transparent 100%);
+}
+
+.cabin .dark {
+  filter: brightness(0.4) saturate(0.5);
+}
+
+.firelit {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 2.5s ease-in-out;
+}
+
+.lit .firelit {
+  opacity: min(1, var(--fire) * 2.2 + 0.12);
+}
+
+.lit .glow {
+  animation: flicker 5.3s ease-in-out infinite;
+}
+
+.lit .flames {
+  transform-origin: 50% 74%;
+  animation: flames 3.7s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 0.9; }
+  11% { opacity: 0.68; }
+  19% { opacity: 0.86; }
+  34% { opacity: 0.6; }
+  47% { opacity: 1; }
+  58% { opacity: 0.74; }
+  66% { opacity: 0.88; }
+  81% { opacity: 0.64; }
+}
+
+@keyframes flames {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  17% { transform: translateX(-50%) scale(1.02, 0.93) skewX(1deg); }
+  38% { transform: translateX(-50%) scale(0.98, 1.05); }
+  59% { transform: translateX(-50%) scale(1.01, 0.95) skewX(-1.5deg); }
+  78% { transform: translateX(-50%) scale(0.99, 1.03); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lit .glow,
+  .lit .flames {
+    animation: none;
+  }
 }
 
 h1 {
-  margin: 18vh 0 2em;
+  margin: 7vh 0 1.2em;
   font-size: 24px;
   letter-spacing: 0.03em;
 }
@@ -49,7 +109,7 @@ button {
   padding: 0.6em 1.4em;
   border: 1px solid #999;
   border-radius: 2em;
-  background: rgb(0 0 0 / 50%);
+  background: none;
   color: inherit;
   font: inherit;
   font-size: 18px;
@@ -114,10 +174,7 @@ a:hover {
 
 footer {
   align-self: center;
-  margin-top: 40px;
-  padding: 0 20px;
-  border-radius: 20px;
-  background: rgb(0 0 0 / 65%);
+  margin-top: 10px;
   color: #ddd;
   font-size: 14px;
   line-height: 1.5;
