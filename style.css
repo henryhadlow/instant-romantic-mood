@@ -88,8 +88,7 @@ h1 {
 
 @media only screen and (min-width: 900px) and (min-height: 600px) {
   h1 {
-    font-size: 48px;
-    margin-inline: -100px; /* wider than the column */
+    font-size: 34px;
   }
 }
 
@@ -98,15 +97,9 @@ h1 {
   outline-offset: 4px;
 }
 
-/* The button and sliders share a space, showing one at a time */
-.controls {
-  display: grid;
-  align-items: center;
-  margin-top: auto;
-}
-
-.controls > * {
-  grid-area: 1 / 1;
+/* The button shows when sound is blocked, and the sliders once the fire is lit */
+button,
+.levels {
   opacity: 0;
   visibility: hidden;
   transition: 1s ease-in-out;
@@ -119,7 +112,8 @@ h1 {
 }
 
 button {
-  justify-self: center;
+  align-self: center;
+  margin-top: 0.6em;
   padding: 0.6em 1.4em;
   border: 1px solid #999;
   border-radius: 2em;
@@ -139,6 +133,7 @@ button:hover {
   display: flex;
   justify-content: center;
   gap: 24px;
+  margin-top: auto;
 }
 
 .levels label {
