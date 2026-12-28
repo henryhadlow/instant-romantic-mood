@@ -1,8 +1,8 @@
 🎷🔥
 
-# instantromanticmood.com
+# Instant Romantic Mood
 
-Instant romantic mood. Jazz, a fire in the hearth, and outside, a distant thunderstorm…
+Jazz, a fire in the hearth, and outside, a distant thunderstorm…
 
 Plain HTML, CSS and JavaScript, with no build step. The sound files are in `audio/` and credited on the page.
 
