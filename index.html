@@ -18,10 +18,14 @@
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+  <div class="cabin" aria-hidden="true">
+    <img src="img/cabin.webp" srcset="img/cabin-small.webp 1344w, img/cabin.webp 2688w" sizes="150vh" alt="">
+    <img id="firelight" src="img/cabin.webp" srcset="img/cabin-small.webp 1344w, img/cabin.webp 2688w" sizes="150vh" alt="">
+    <canvas id="fireplace"></canvas>
+  </div>
+
   <main>
     <h1>Instant Romantic Mood</h1>
-
-    <button id="light" type="button">Light the fire</button>
     <p id="status" role="status"></p>
 
     <div class="levels">
@@ -30,15 +34,6 @@
       <label>Rain <input type="range" id="rain" min="0" max="100" value="55"></label>
     </div>
   </main>
-
-  <div class="cabin" aria-hidden="true">
-    <img class="dark" src="img/cabin.svg" alt="">
-    <div class="firelit">
-      <img src="img/cabin.svg" alt="">
-      <img class="glow" src="img/firelight.svg" alt="">
-      <img class="flames" src="img/flames.svg" alt="">
-    </div>
-  </div>
 
   <footer>
     <p>Brought to you by <a href="https://manofscience.co.uk">Henry</a></p>

@@ -21,80 +21,61 @@ body {
   padding: 20px;
 }
 
-/* A still picture of the cabin, fading to black at the edges. The second copy,
-   lit by the fire, fades in on top and flickers. */
+/* The photo fills the height of the page, centred on the hearth and fading to
+   black at the edges */
 .cabin {
-  position: relative;
-  flex: 1 0 300px;
-  width: 100vw;
-  margin: 10px 0 0 calc(50% - 50vw);
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.cabin img {
-  position: absolute;
+  --fade: transparent, #000 16%, #000 84%, transparent;
+  position: fixed;
   top: 0;
   left: 50%;
-  height: 100%;
-  aspect-ratio: 14 / 9;
-  transform: translateX(-50%);
-  -webkit-mask-image: radial-gradient(50% 50% at 50% 54%, #000 25%, rgb(0 0 0 / 65%) 60%, transparent 100%);
-  mask-image: radial-gradient(50% 50% at 50% 54%, #000 25%, rgb(0 0 0 / 65%) 60%, transparent 100%);
+  z-index: -1;
+  height: 100vh;
+  height: 100svh;
+  aspect-ratio: 3 / 2;
+  transform: translateX(-50.5%);
+  -webkit-mask: linear-gradient(to right, var(--fade)), linear-gradient(#0009, #000 25%, #000 75%, #0004);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(to right, var(--fade)), linear-gradient(#0009, #000 25%, #000 75%, #0004);
+  mask-composite: intersect;
 }
 
-.cabin .dark {
-  filter: brightness(0.4) saturate(0.5);
-}
-
-.firelit {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 2.5s ease-in-out;
-}
-
-.lit .firelit {
-  opacity: min(1, var(--fire) * 2.2 + 0.12);
-}
-
-.lit .glow {
-  animation: flicker 5.3s ease-in-out infinite;
-}
-
-.lit .flames {
-  transform-origin: 50% 74%;
-  animation: flames 3.7s ease-in-out infinite;
-}
-
-@keyframes flicker {
-  0%, 100% { opacity: 0.9; }
-  11% { opacity: 0.68; }
-  19% { opacity: 0.86; }
-  34% { opacity: 0.6; }
-  47% { opacity: 1; }
-  58% { opacity: 0.74; }
-  66% { opacity: 0.88; }
-  81% { opacity: 0.64; }
-}
-
-@keyframes flames {
-  0%, 100% { transform: translateX(-50%) scale(1); }
-  17% { transform: translateX(-50%) scale(1.02, 0.93) skewX(1deg); }
-  38% { transform: translateX(-50%) scale(0.98, 1.05); }
-  59% { transform: translateX(-50%) scale(1.01, 0.95) skewX(-1.5deg); }
-  78% { transform: translateX(-50%) scale(0.99, 1.03); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lit .glow,
-  .lit .flames {
-    animation: none;
+@media (max-aspect-ratio: 1/1) {
+  .cabin {
+    top: 9vh;
+    height: 76vh;
+    height: 76svh;
+    -webkit-mask-image: linear-gradient(to right, var(--fade)), linear-gradient(var(--fade));
+    mask-image: linear-gradient(to right, var(--fade)), linear-gradient(var(--fade));
   }
 }
 
+.cabin > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#firelight {
+  opacity: 0;
+  filter: brightness(1.9) saturate(1.1);
+  -webkit-mask-image: radial-gradient(45% 50% at 50% 70%, #000 10%, transparent 100%);
+  mask-image: radial-gradient(45% 50% at 50% 70%, #000 10%, transparent 100%);
+}
+
+#fireplace {
+  mix-blend-mode: screen;
+}
+
+main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
 h1 {
-  margin: 7vh 0 1.2em;
+  margin: 4vh 0 0.4em;
+  text-shadow: 0 0 12px #000, 0 0 4px #000;
   font-size: 24px;
   letter-spacing: 0.03em;
 }
@@ -103,23 +84,6 @@ h1 {
   h1 {
     font-size: 27px;
   }
-}
-
-button {
-  padding: 0.6em 1.4em;
-  border: 1px solid #999;
-  border-radius: 2em;
-  background: none;
-  color: inherit;
-  font: inherit;
-  font-size: 18px;
-  cursor: pointer;
-  transition: 0.25s ease-in-out;
-}
-
-button:hover {
-  border-color: #ddd;
-  color: #fff;
 }
 
 :focus-visible {
@@ -131,20 +95,13 @@ button:hover {
   display: flex;
   justify-content: center;
   gap: 24px;
-  margin-top: 2em;
-  opacity: 0;
-  visibility: hidden;
-  transition: 1.5s ease-in-out;
-}
-
-.lit .levels {
-  opacity: 1;
-  visibility: visible;
+  margin-top: auto;
 }
 
 .levels label {
   flex: 0 1 130px;
   min-width: 0;
+  text-shadow: 0 0 8px #000, 0 0 3px #000;
   font-size: 15px;
 }
 
@@ -168,13 +125,16 @@ a:hover {
 }
 
 #status {
+  margin: 0;
+  text-shadow: 0 0 8px #000, 0 0 3px #000;
   min-height: 1.4em;
   font-size: 14px;
 }
 
 footer {
   align-self: center;
-  margin-top: 10px;
+  margin-top: 14px;
+  text-shadow: 0 0 8px #000, 0 0 3px #000;
   color: #ddd;
   font-size: 14px;
   line-height: 1.5;
